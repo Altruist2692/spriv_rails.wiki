@@ -1,0 +1,15 @@
+Here is the list of Methods which you can use to make API calls to Spriv to manage users.
+
+Instantiate your Spriv client like `spriv_client = Spriv::Client.new`
+
+1. **add_login** :  The fastest second factor authentication in the world. Upon login your user will get an authentication request sent to his phone, and have the option to Allow or Deny. If the user chooses to Allow Spriv may automate all future transaction if the same particular device fingerprint is identified near the phone.
+
+**options**: 
+* strEndUsername(_string_) - User Login
+* strPCFingerprint(_string_) - Your PC Identifier: Ex: MAC address or browser user agent
+* strIPAddress(_string_) - User IP address
+* strService(_string_) - The login subject Ex: Web Access
+* nMethod(_integer_) - should set to 1
+* bAsHTML(_boolean_) - Should set to false
+
+**Usage** : `spriv_client.add_login(options)`
